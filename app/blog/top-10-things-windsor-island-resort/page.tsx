@@ -3,14 +3,57 @@ import { ArrowLeft } from 'lucide-react'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Top 10 Things to Do at Windsor Island Resort Orlando | Activities Guide',
-  description: 'Discover the best amenities and activities at Windsor Island Resort. From lazy rivers to mini golf, learn how to make the most of your Orlando vacation rental stay.',
-  keywords: 'Windsor Island Resort amenities, Windsor Island Resort activities, Orlando resort amenities, vacation rental activities Orlando',
+  title: 'Top 10 Things to Do at Windsor Island Resort Orlando (2026 Guide)',
+  description: 'Discover the 10 best things to do at Windsor Island Resort near Disney—resort pool, lazy river, water slides, mini golf, sports courts, new rock wall, and more. A local guide for your Orlando vacation.',
+  keywords: 'Windsor Island Resort, Windsor Island Resort amenities, Windsor Island Resort activities, things to do at Windsor Island Resort, Orlando resort amenities, Windsor Island Resort Davenport, vacation rental activities Orlando, Windsor Island Resort pool',
+}
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Where is Windsor Island Resort located?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Windsor Island Resort is in Davenport, Florida, just 9 miles from Walt Disney World and about 25 minutes from the Orlando theme parks.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Are the resort amenities included with a vacation rental?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Booking a vacation home at Windsor Island Resort includes free access to the pool, lazy river, water slides, splash pad, mini golf, sports courts, fitness center, and clubhouse.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Is Windsor Island Resort good for families with young kids?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. The zero-entry pool, splash pad, playground, and shallow lazy river are great for toddlers, while older kids enjoy the water slides, sports courts, and rock wall.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What is the best day to enjoy the resort amenities?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Build in at least one full resort day between park visits. Amenities are quietest in the morning and after dinner, and busiest from about 2 to 5 PM.',
+      },
+    },
+  ],
 }
 
 export default function Top10ThingsWindsorIslandResort() {
   return (
     <div className="min-h-screen bg-gray-50">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <div className="bg-white shadow-sm">
         <div className="container-max py-6">
           <Link 
@@ -32,18 +75,30 @@ export default function Top10ThingsWindsorIslandResort() {
             <div className="flex items-center gap-4 text-gray-600">
               <time>January 12, 2025</time>
               <span>•</span>
-              <span>7 min read</span>
+              <span>8 min read</span>
             </div>
           </header>
 
           <div className="prose prose-lg max-w-none">
+            <figure className="my-6">
+              <img
+                src="/images/blog/resort-pool.jpg"
+                alt="Aerial view of the resort-style pool and clubhouse at Windsor Island Resort in Orlando"
+                className="w-full rounded-xl shadow-md"
+              />
+              <figcaption className="text-center text-sm text-gray-500 mt-2">The resort-style pool and clubhouse at the heart of Windsor Island Resort.</figcaption>
+            </figure>
+
             <p className="lead text-xl text-gray-700 mb-6">
-              Staying at <strong>Windsor Island Resort</strong> means you have access to world-class amenities right in your vacation community. While Walt Disney World® is just 9 miles away, many families find themselves spending entire days enjoying everything the resort has to offer. Here are the top 10 things you absolutely must do during your <strong>Windsor Island Resort vacation</strong>.
+              Staying at <strong>Windsor Island Resort</strong> in Davenport means you have access to world-class amenities right in your own vacation community. Walt Disney World® is just 9 miles away, yet many families find themselves spending entire days without ever leaving the resort. If you&apos;re wondering what to do at Windsor Island Resort, here are the top 10 activities you shouldn&apos;t miss—plus insider tips to help you beat the crowds and make the most of every day.
+            </p>
+            <p className="text-gray-700 mb-6">
+              New for 2026: the resort recently opened a <Link href="/blog/rock-wall-climbing-windsor-island-resort" className="text-primary-600 hover:text-primary-700 font-medium">rock wall climbing attraction</Link> at the clubhouse—one more reason to build in a resort day.
             </p>
 
             <h2 className="text-3xl font-bold text-gray-900 mt-8 mb-4">1. Splash in the Resort-Style Pool</h2>
             <p className="text-gray-700 mb-4">
-              The crown jewel of <strong>Windsor Island Resort Orlando</strong> is its spectacular resort-style pool. Unlike crowded hotel pools where you're fighting for lounge chairs, the Windsor Island pool offers plenty of space for families to spread out and relax.
+              The crown jewel of <strong>Windsor Island Resort Orlando</strong> is its spectacular resort-style pool. Unlike crowded hotel pools where you&apos;re fighting for a lounge chair, the Windsor Island pool gives families plenty of room to spread out, cool off, and relax between park days.
             </p>
             <ul className="list-disc pl-6 mb-6 text-gray-700 space-y-2">
               <li><strong>Heated year-round:</strong> Perfect for Florida's mild winters</li>
@@ -56,8 +111,17 @@ export default function Top10ThingsWindsorIslandResort() {
             </p>
 
             <h2 className="text-3xl font-bold text-gray-900 mt-8 mb-4">2. Float Down the Lazy River</h2>
+            <figure className="my-6">
+              <img
+                src="/images/blog/resort-lazy-river.jpg"
+                alt="Lazy river winding past palm trees and water slides at Windsor Island Resort"
+                loading="lazy"
+                className="w-full rounded-xl shadow-md"
+              />
+              <figcaption className="text-center text-sm text-gray-500 mt-2">Grab a tube and unwind on the Windsor Island Resort lazy river.</figcaption>
+            </figure>
             <p className="text-gray-700 mb-4">
-              After a long day walking miles at Disney parks, there's nothing better than floating lazily along the Windsor Island lazy river. This is hands-down one of the most relaxing experiences at the resort.
+              After a long day of walking miles at the Disney parks, there&apos;s nothing better than floating lazily along the Windsor Island lazy river. It&apos;s hands-down one of the most relaxing experiences at the resort—and a guest favorite.
             </p>
             <ul className="list-disc pl-6 mb-6 text-gray-700 space-y-2">
               <li>Gentle current perfect for all ages</li>
@@ -70,8 +134,17 @@ export default function Top10ThingsWindsorIslandResort() {
             </p>
 
             <h2 className="text-3xl font-bold text-gray-900 mt-8 mb-4">3. Race Down the Water Slides</h2>
+            <figure className="my-6">
+              <img
+                src="/images/blog/resort-water-slides.jpg"
+                alt="Green and blue twisting water slides above the pool at Windsor Island Resort"
+                loading="lazy"
+                className="w-full rounded-xl shadow-md"
+              />
+              <figcaption className="text-center text-sm text-gray-500 mt-2">Water-park-quality slides right inside the resort community.</figcaption>
+            </figure>
             <p className="text-gray-700 mb-4">
-              Kids (and adventurous adults) absolutely love the Windsor Island water slides. These aren't your typical neighborhood pool slides—they're legitimate water park quality slides right in your resort community.
+              Kids—and adventurous adults—absolutely love the Windsor Island water slides. These aren&apos;t your typical neighborhood pool slides; they&apos;re legitimate water-park-quality slides just steps from your vacation home.
             </p>
             <ul className="list-disc pl-6 mb-6 text-gray-700 space-y-2">
               <li><strong>Multiple slides:</strong> Different speeds and styles</li>
@@ -81,8 +154,17 @@ export default function Top10ThingsWindsorIslandResort() {
             </ul>
 
             <h2 className="text-3xl font-bold text-gray-900 mt-8 mb-4">4. Let Little Ones Play in the Splash Pad</h2>
+            <figure className="my-6">
+              <img
+                src="/images/blog/resort-splash-pad.jpg"
+                alt="Colorful kids splash pad water play area with fountains at Windsor Island Resort"
+                loading="lazy"
+                className="w-full rounded-xl shadow-md"
+              />
+              <figcaption className="text-center text-sm text-gray-500 mt-2">A zero-depth splash pad built for toddlers and young children.</figcaption>
+            </figure>
             <p className="text-gray-700 mb-4">
-              The splash pad at <strong>Windsor Island Resort</strong> is specifically designed for toddlers and young children. It's a zero-depth water play area with interactive features that keep little ones entertained for hours.
+              The splash pad at <strong>Windsor Island Resort</strong> is designed specifically for toddlers and young children. It&apos;s a zero-depth water play area with interactive fountains and sprayers that keep little ones happily entertained for hours.
             </p>
             <ul className="list-disc pl-6 mb-6 text-gray-700 space-y-2">
               <li>Water fountains and spray features</li>
@@ -95,8 +177,17 @@ export default function Top10ThingsWindsorIslandResort() {
             </p>
 
             <h2 className="text-3xl font-bold text-gray-900 mt-8 mb-4">5. Challenge Your Family to Mini Golf</h2>
+            <figure className="my-6">
+              <img
+                src="/images/blog/resort-mini-golf.jpg"
+                alt="Landscaped miniature golf course lined with palm trees at Windsor Island Resort"
+                loading="lazy"
+                className="w-full rounded-xl shadow-md"
+              />
+              <figcaption className="text-center text-sm text-gray-500 mt-2">A beautifully landscaped mini golf course—free for resort guests.</figcaption>
+            </figure>
             <p className="text-gray-700 mb-4">
-              The 18-hole miniature golf course at Windsor Island is beautifully landscaped and provides a fun evening activity after park days. It's a great way to spend quality time together without leaving the resort.
+              The miniature golf course at Windsor Island is beautifully landscaped and makes for a fun evening activity after a full day at the parks. It&apos;s a great way to spend quality time together—no tee times or extra fees required.
             </p>
             <ul className="list-disc pl-6 mb-6 text-gray-700 space-y-2">
               <li><strong>Free for resort guests:</strong> No additional fees</li>
@@ -106,8 +197,17 @@ export default function Top10ThingsWindsorIslandResort() {
             </ul>
 
             <h2 className="text-3xl font-bold text-gray-900 mt-8 mb-4">6. Play Sports at the Multi-Use Courts</h2>
+            <figure className="my-6">
+              <img
+                src="/images/blog/resort-sports-court.jpg"
+                alt="Aerial view of the multi-use basketball and sports court at Windsor Island Resort"
+                loading="lazy"
+                className="w-full rounded-xl shadow-md"
+              />
+              <figcaption className="text-center text-sm text-gray-500 mt-2">Multi-use courts for basketball, pickleball, and more.</figcaption>
+            </figure>
             <p className="text-gray-700 mb-4">
-              Active families love the sports facilities at <strong>Windsor Island Resort Orlando</strong>. The resort offers multiple courts for different activities:
+              Active families love the sports facilities at <strong>Windsor Island Resort Orlando</strong>. The resort offers multi-use courts for a range of activities:
             </p>
             <ul className="list-disc pl-6 mb-6 text-gray-700 space-y-2">
               <li><strong>Basketball court:</strong> Full-size court with quality hoops</li>
@@ -120,8 +220,17 @@ export default function Top10ThingsWindsorIslandResort() {
             </p>
 
             <h2 className="text-3xl font-bold text-gray-900 mt-8 mb-4">7. Work Out in the Fitness Center</h2>
+            <figure className="my-6">
+              <img
+                src="/images/blog/resort-fitness-center.jpg"
+                alt="Air-conditioned fitness center with treadmills and cardio equipment at Windsor Island Resort"
+                loading="lazy"
+                className="w-full rounded-xl shadow-md"
+              />
+              <figcaption className="text-center text-sm text-gray-500 mt-2">A bright, air-conditioned fitness center with pool views.</figcaption>
+            </figure>
             <p className="text-gray-700 mb-4">
-              Just because you're on vacation doesn't mean you have to skip your workout! The Windsor Island fitness center is surprisingly well-equipped:
+              Just because you&apos;re on vacation doesn&apos;t mean you have to skip your workout. The Windsor Island fitness center is surprisingly well-equipped:
             </p>
             <ul className="list-disc pl-6 mb-6 text-gray-700 space-y-2">
               <li>Modern cardio equipment (treadmills, ellipticals, bikes)</li>
@@ -134,8 +243,17 @@ export default function Top10ThingsWindsorIslandResort() {
             </p>
 
             <h2 className="text-3xl font-bold text-gray-900 mt-8 mb-4">8. Let Kids Explore the Playground</h2>
+            <figure className="my-6">
+              <img
+                src="/images/blog/resort-playground.jpg"
+                alt="Nautical pirate-ship themed children's playground on turf at Windsor Island Resort"
+                loading="lazy"
+                className="w-full rounded-xl shadow-md"
+              />
+              <figcaption className="text-center text-sm text-gray-500 mt-2">A modern, nautical-themed playground the kids will love.</figcaption>
+            </figure>
             <p className="text-gray-700 mb-4">
-              The resort's playground is modern, safe, and provides a change of pace from theme parks. It features:
+              The resort&apos;s playground is modern, safe, and a welcome change of pace from the theme parks. It features:
             </p>
             <ul className="list-disc pl-6 mb-6 text-gray-700 space-y-2">
               <li>Age-appropriate play structures</li>
@@ -148,8 +266,17 @@ export default function Top10ThingsWindsorIslandResort() {
             </p>
 
             <h2 className="text-3xl font-bold text-gray-900 mt-8 mb-4">9. Relax in the Hot Tub</h2>
+            <figure className="my-6">
+              <img
+                src="/images/blog/resort-hot-tub.jpg"
+                alt="Communal hot tub surrounded by loungers and palm trees at Windsor Island Resort"
+                loading="lazy"
+                className="w-full rounded-xl shadow-md"
+              />
+              <figcaption className="text-center text-sm text-gray-500 mt-2">Soak away sore muscles after a long day at the parks.</figcaption>
+            </figure>
             <p className="text-gray-700 mb-4">
-              After walking 10+ miles at Walt Disney World®, your feet and legs will thank you for spending time in the resort hot tub. The heated jets provide therapeutic relief for sore muscles.
+              After walking 10+ miles at Walt Disney World®, your feet and legs will thank you for a soak in the resort hot tub. The heated jets offer therapeutic relief for tired, sore muscles.
             </p>
             <ul className="list-disc pl-6 mb-6 text-gray-700 space-y-2">
               <li><strong>Adults-only:</strong> Peaceful retreat from kids</li>
@@ -161,9 +288,18 @@ export default function Top10ThingsWindsorIslandResort() {
               <strong>Bonus:</strong> Many Windsor Island vacation rentals like Spellbound Haven also have private hot tubs—best of both worlds!
             </p>
 
-            <h2 className="text-3xl font-bold text-gray-900 mt-8 mb-4">10. Gather in the Clubhouse</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mt-8 mb-4">10. Gather at the Clubhouse &amp; Tiki Bar</h2>
+            <figure className="my-6">
+              <img
+                src="/images/blog/resort-clubhouse.jpg"
+                alt="Poolside tiki bar and restaurant seating at the Windsor Island Resort clubhouse"
+                loading="lazy"
+                className="w-full rounded-xl shadow-md"
+              />
+              <figcaption className="text-center text-sm text-gray-500 mt-2">The clubhouse and poolside bar—the social hub of the resort.</figcaption>
+            </figure>
             <p className="text-gray-700 mb-4">
-              The Windsor Island clubhouse is your home base for resort activities. It's air-conditioned, spacious, and serves as the social hub of the community.
+              The Windsor Island clubhouse is your home base for resort activities. It&apos;s air-conditioned, spacious, and serves as the social hub of the community—complete with a poolside bar, arcade gaming zone, and the new rock wall.
             </p>
             <ul className="list-disc pl-6 mb-6 text-gray-700 space-y-2">
               <li><strong>Comfortable seating areas:</strong> Escape the Florida heat</li>
@@ -204,6 +340,28 @@ export default function Top10ThingsWindsorIslandResort() {
               </p>
               <p className="text-gray-600">— Ashley, August 2025</p>
             </div>
+
+            <h2 className="text-3xl font-bold text-gray-900 mt-8 mb-4">Windsor Island Resort FAQs</h2>
+
+            <h3 className="text-2xl font-bold text-gray-900 mt-6 mb-3">Where is Windsor Island Resort located?</h3>
+            <p className="text-gray-700 mb-4">
+              Windsor Island Resort is in Davenport, Florida, just 9 miles from Walt Disney World® and about 25 minutes from the Orlando theme parks. It&apos;s an ideal home base for a Disney family vacation.
+            </p>
+
+            <h3 className="text-2xl font-bold text-gray-900 mt-6 mb-3">Are the resort amenities included with a vacation rental?</h3>
+            <p className="text-gray-700 mb-4">
+              Yes. When you book a vacation home at Windsor Island Resort—like Spellbound Haven—your stay includes free access to the pool, lazy river, water slides, splash pad, mini golf, sports courts, fitness center, and clubhouse.
+            </p>
+
+            <h3 className="text-2xl font-bold text-gray-900 mt-6 mb-3">Is Windsor Island Resort good for families with young kids?</h3>
+            <p className="text-gray-700 mb-4">
+              Absolutely. Between the zero-entry pool, splash pad, playground, and shallow lazy river, there&apos;s plenty for toddlers and young children, while older kids and teens enjoy the water slides, sports courts, and rock wall.
+            </p>
+
+            <h3 className="text-2xl font-bold text-gray-900 mt-6 mb-3">What&apos;s the best day to enjoy the resort amenities?</h3>
+            <p className="text-gray-700 mb-4">
+              Build in at least one full &quot;resort day&quot; between park visits. Amenities are quietest in the morning and after dinner, and busiest from about 2–5 PM when families return from the parks.
+            </p>
 
             <h2 className="text-3xl font-bold text-gray-900 mt-8 mb-4">Experience Windsor Island Resort at Spellbound Haven</h2>
             <p className="text-gray-700 mb-4">
