@@ -169,6 +169,11 @@ export async function GET(request: NextRequest) {
   // at day-level within the year, excluding any days already counted as booked
   // to avoid double subtraction.
   const parseUTCDay = (value: any): number => {
+    if (value instanceof Date) {
+      return Math.floor(
+        Date.UTC(value.getUTCFullYear(), value.getUTCMonth(), value.getUTCDate()) / 86400000
+      );
+    }
     const str = String(value).split('T')[0];
     const [y, m, d] = str.split('-').map(Number);
     return Math.floor(Date.UTC(y, (m || 1) - 1, d || 1) / 86400000);
@@ -192,9 +197,13 @@ export async function GET(request: NextRequest) {
   );
   let maintenanceDays = 0;
   let remainingMaintenance = 0;
+  const blockedByMonth: Record<number, number> = {};
+  for (let m = 1; m <= 12; m++) blockedByMonth[m] = 0;
   for (const k of Array.from(maintSet)) {
     if (bookedSet.has(k)) continue; // don't double count with reservations
     maintenanceDays++;
+    const month = new Date(k * 86400000).getUTCMonth() + 1;
+    blockedByMonth[month]++;
     if (year > today.getFullYear() || (year === today.getFullYear() && k >= todayKey)) {
       remainingMaintenance++;
     }
@@ -202,6 +211,15 @@ export async function GET(request: NextRequest) {
   remainingOpenNights = Math.max(0, remainingOpenNights - remainingMaintenance);
 
   const availableNights = Math.max(0, totalDays - totalOccupied - maintenanceDays);
+
+  // Occupancy rate excludes blocked/maintenance nights from the denominator
+  // (booked ÷ available), so closing the house for repairs doesn't drag the rate.
+  for (const m of monthlyData) {
+    const denom = m.daysInMonth - (blockedByMonth[m.month] || 0);
+    (m as typeof m & { blockedDays: number }).blockedDays = blockedByMonth[m.month] || 0;
+    m.occupancyRate = denom > 0 ? Math.round((m.occupiedDays / denom) * 100) : 0;
+  }
+  const availableDenominator = Math.max(0, totalDays - maintenanceDays);
 
   // Lead time analysis: days between booking_date and check-in (start_date)
   // for reservations whose check-in falls within the selected year.
@@ -435,7 +453,7 @@ export async function GET(request: NextRequest) {
   return NextResponse.json({
     year,
     months: monthlyData,
-    yearlyOccupancyRate: Math.round((totalOccupied / totalDays) * 100),
+    yearlyOccupancyRate: availableDenominator > 0 ? Math.round((totalOccupied / availableDenominator) * 100) : 0,
     totalOccupiedDays: totalOccupied,
     totalDays,
     maintenanceDays,
