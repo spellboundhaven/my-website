@@ -50,6 +50,17 @@ export async function GET(request: NextRequest) {
 
   const blocks = result.rows;
 
+  // Maintenance blocks are excluded from the reservation query above, but they
+  // still make nights unavailable, so fetch them to subtract from open/available.
+  const maintResult = await sql`
+    SELECT start_date, end_date
+    FROM date_blocks
+    WHERE end_date > ${yearStart}
+      AND start_date < ${yearEnd}
+      AND reason ILIKE '%maintenance%'
+  `;
+  const maintBlocks = maintResult.rows;
+
   function classifySource(reason: string): 'airbnb' | 'vrbo' | 'direct' {
     const r = reason.toLowerCase();
     if (r.startsWith('airbnb')) return 'airbnb';
@@ -147,7 +158,45 @@ export async function GET(request: NextRequest) {
     remainingBooked = totalOccupied;
   }
 
-  const remainingOpenNights = Math.max(0, remainingDays - remainingBooked);
+  let remainingOpenNights = Math.max(0, remainingDays - remainingBooked);
+
+  // Maintenance days make nights unavailable (not booked, not open). Count them
+  // at day-level within the year, excluding any days already counted as booked
+  // to avoid double subtraction.
+  const parseUTCDay = (value: any): number => {
+    const str = String(value).split('T')[0];
+    const [y, m, d] = str.split('-').map(Number);
+    return Math.floor(Date.UTC(y, (m || 1) - 1, d || 1) / 86400000);
+  };
+  const yStartKey = Math.floor(Date.UTC(year, 0, 1) / 86400000);
+  const yEndKey = Math.floor(Date.UTC(year + 1, 0, 1) / 86400000);
+  const addDays = (set: Set<number>, startVal: any, endVal: any) => {
+    let s = parseUTCDay(startVal);
+    let e = parseUTCDay(endVal);
+    if (s < yStartKey) s = yStartKey;
+    if (e > yEndKey) e = yEndKey;
+    for (let k = s; k < e; k++) set.add(k);
+  };
+  const bookedSet = new Set<number>();
+  for (const b of blocks) addDays(bookedSet, b.start_date, b.end_date);
+  const maintSet = new Set<number>();
+  for (const b of maintBlocks) addDays(maintSet, b.start_date, b.end_date);
+
+  const todayKey = Math.floor(
+    Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86400000
+  );
+  let maintenanceDays = 0;
+  let remainingMaintenance = 0;
+  for (const k of Array.from(maintSet)) {
+    if (bookedSet.has(k)) continue; // don't double count with reservations
+    maintenanceDays++;
+    if (year > today.getFullYear() || (year === today.getFullYear() && k >= todayKey)) {
+      remainingMaintenance++;
+    }
+  }
+  remainingOpenNights = Math.max(0, remainingOpenNights - remainingMaintenance);
+
+  const availableNights = Math.max(0, totalDays - totalOccupied - maintenanceDays);
 
   // Lead time analysis: days between booking_date and check-in (start_date)
   // for reservations whose check-in falls within the selected year.
@@ -384,6 +433,8 @@ export async function GET(request: NextRequest) {
     yearlyOccupancyRate: Math.round((totalOccupied / totalDays) * 100),
     totalOccupiedDays: totalOccupied,
     totalDays,
+    maintenanceDays,
+    availableNights,
     remainingOpenNights,
     remainingDays,
     bySource: {

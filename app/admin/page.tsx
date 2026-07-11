@@ -307,6 +307,8 @@ export default function AdminDashboard() {
     yearlyOccupancyRate: number
     totalOccupiedDays: number
     totalDays: number
+    maintenanceDays: number
+    availableNights: number
     remainingOpenNights: number
     remainingDays: number
     totalRevenue: number
@@ -3784,7 +3786,7 @@ export default function AdminDashboard() {
                           <div className="text-[10px] sm:text-xs text-green-600 mt-0.5 sm:mt-1">Revenue</div>
                         </div>
                         <div className="bg-cyan-50 rounded-lg sm:rounded-xl p-2 sm:p-4 text-center">
-                          <div className="text-lg sm:text-2xl font-bold text-cyan-700">{occupancyData.totalDays - occupancyData.totalOccupiedDays}</div>
+                          <div className="text-lg sm:text-2xl font-bold text-cyan-700">{occupancyData.availableNights ?? (occupancyData.totalDays - occupancyData.totalOccupiedDays)}</div>
                           <div className="text-[10px] sm:text-xs text-cyan-600 mt-0.5 sm:mt-1">Available</div>
                         </div>
                         <div className="bg-rose-50 rounded-lg sm:rounded-xl p-2 sm:p-4 text-center col-span-1">
