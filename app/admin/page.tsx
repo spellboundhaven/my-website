@@ -22,7 +22,7 @@ import {
   ZAxis,
 } from 'recharts'
 
-function OccupancyChart({ data }: { data: { monthName: string; occupancyRate: number; isFuture: boolean; occupiedDays: number; daysInMonth: number; airbnb: number; vrbo: number; direct: number }[] }) {
+function OccupancyChart({ data }: { data: { monthName: string; occupancyRate: number; isFuture: boolean; occupiedDays: number; daysInMonth: number; blockedDays?: number; airbnb: number; vrbo: number; direct: number }[] }) {
   return (
     <div className="w-full h-[220px] sm:h-[350px]">
       <ResponsiveContainer width="100%" height="100%">
@@ -33,7 +33,7 @@ function OccupancyChart({ data }: { data: { monthName: string; occupancyRate: nu
           <Tooltip
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             formatter={(value: any, name: any, props: any) => {
-              if (name === 'occupancyRate') return [`${value}% (${props.payload.occupiedDays}/${props.payload.daysInMonth} nights)`, 'Total']
+              if (name === 'occupancyRate') return [`${value}% (${props.payload.occupiedDays}/${props.payload.daysInMonth - (props.payload.blockedDays || 0)} nights)`, 'Total']
               if (name === 'airbnb') return [`${value} nights`, 'Airbnb']
               if (name === 'vrbo') return [`${value} nights`, 'VRBO']
               if (name === 'direct') return [`${value} nights`, 'Direct']
