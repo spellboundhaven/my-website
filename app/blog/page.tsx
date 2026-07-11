@@ -10,6 +10,14 @@ export const metadata: Metadata = {
 
 const blogPosts = [
   {
+    id: 'rock-wall-climbing-windsor-island-resort',
+    title: 'New Rock Wall Climbing Adventure at Windsor Island Resort',
+    excerpt: 'Windsor Island Resort just added a new rock wall climbing attraction at the clubhouse. Get day pass pricing, what is included, and tips for families staying at Spellbound Haven.',
+    date: 'July 11, 2026',
+    readTime: '5 min read',
+    category: 'Resort Guide',
+  },
+  {
     id: 'top-10-things-windsor-island-resort',
     title: 'Top 10 Things to Do at Windsor Island Resort Orlando',
     excerpt: 'Discover the best amenities and activities at Windsor Island Resort. From lazy rivers to mini golf, learn how to make the most of your vacation rental stay.',
