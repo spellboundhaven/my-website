@@ -333,14 +333,6 @@ export default function Top10ThingsWindsorIslandResort() {
               Unlike hotels where you're stuck in a room between park visits, <strong>Windsor Island Resort vacation rentals</strong> give you access to resort-style amenities plus the comfort of a private home. It's the perfect combination for <strong>Disney family vacations</strong>.
             </p>
 
-            <h3 className="text-2xl font-bold text-gray-900 mt-6 mb-3">Real Guest Experience</h3>
-            <div className="bg-gray-100 border-l-4 border-gray-400 p-6 my-8 italic">
-              <p className="text-gray-700 mb-2">
-                "We used the community amenities one day, but it was a little more crowded than we liked. We had all we absolutely needed with our private pool. The resort facilities were beautiful though, and the kids loved the water slides!"
-              </p>
-              <p className="text-gray-600">— Ashley, August 2025</p>
-            </div>
-
             <h2 className="text-3xl font-bold text-gray-900 mt-8 mb-4">Windsor Island Resort FAQs</h2>
 
             <h3 className="text-2xl font-bold text-gray-900 mt-6 mb-3">Where is Windsor Island Resort located?</h3>
