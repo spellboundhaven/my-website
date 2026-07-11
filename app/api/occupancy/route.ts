@@ -50,14 +50,19 @@ export async function GET(request: NextRequest) {
 
   const blocks = result.rows;
 
-  // Maintenance blocks are excluded from the reservation query above, but they
-  // still make nights unavailable, so fetch them to subtract from open/available.
+  // Non-reservation blocks (maintenance / blocked / not available) are excluded
+  // from the reservation query above, but they still make nights unavailable,
+  // so fetch them to subtract from open/available.
   const maintResult = await sql`
     SELECT start_date, end_date
     FROM date_blocks
     WHERE end_date > ${yearStart}
       AND start_date < ${yearEnd}
-      AND reason ILIKE '%maintenance%'
+      AND (
+        reason ILIKE '%maintenance%'
+        OR reason ILIKE '%blocked%'
+        OR reason ILIKE '%not available%'
+      )
   `;
   const maintBlocks = maintResult.rows;
 
