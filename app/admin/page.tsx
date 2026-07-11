@@ -300,6 +300,7 @@ export default function AdminDashboard() {
     direct: number
     revenue: number
     avgLeadTime: number | null
+    blockedDays?: number
   }
   interface OccupancyData {
     year: number
@@ -4233,7 +4234,7 @@ export default function AdminDashboard() {
                             {occupancyData.months.map((m) => (
                               <tr key={m.month} className={`border-b last:border-b-0 ${m.isFuture ? 'text-gray-400' : ''}`}>
                                 <td className="px-2 sm:px-4 py-2 sm:py-3 font-medium">{m.monthName}</td>
-                                <td className="px-1 sm:px-4 py-2 sm:py-3 text-center">{m.occupiedDays}/{m.daysInMonth}</td>
+                                <td className="px-1 sm:px-4 py-2 sm:py-3 text-center">{m.occupiedDays}/{m.daysInMonth - (m.blockedDays || 0)}</td>
                                 <td className="px-1 sm:px-4 py-2 sm:py-3 text-center">
                                   <span className={`inline-block px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-bold ${
                                     m.occupancyRate >= 75 ? 'bg-green-100 text-green-700' :
