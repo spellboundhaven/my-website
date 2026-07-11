@@ -25,7 +25,7 @@ const faqJsonLd = {
       name: 'Are the resort amenities included with a vacation rental?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Booking a vacation home at Windsor Island Resort includes free access to the pool, lazy river, water slides, splash pad, mini golf, sports courts, fitness center, and clubhouse.',
+        text: 'Yes. Booking a vacation home at Windsor Island Resort includes free access to the pool, lazy river, water slides, splash pad, sports courts, fitness center, and clubhouse. A few attractions like mini golf, the arcade, and the climbing wall carry a small activity fee.',
       },
     },
     {
@@ -184,13 +184,13 @@ export default function Top10ThingsWindsorIslandResort() {
                 loading="lazy"
                 className="w-full rounded-xl shadow-md"
               />
-              <figcaption className="text-center text-sm text-gray-500 mt-2">A beautifully landscaped mini golf course—free for resort guests.</figcaption>
+              <figcaption className="text-center text-sm text-gray-500 mt-2">A beautifully landscaped mini golf course at the resort.</figcaption>
             </figure>
             <p className="text-gray-700 mb-4">
-              The miniature golf course at Windsor Island is beautifully landscaped and makes for a fun evening activity after a full day at the parks. It&apos;s a great way to spend quality time together—no tee times or extra fees required.
+              The miniature golf course at Windsor Island is beautifully landscaped and makes for a fun evening activity after a full day at the parks. It&apos;s a great way to spend quality time together as a family.
             </p>
             <ul className="list-disc pl-6 mb-6 text-gray-700 space-y-2">
-              <li><strong>Free for resort guests:</strong> No additional fees</li>
+              <li><strong>Small activity fee:</strong> Pay at the clubhouse (not included with your stay)</li>
               <li><strong>Well-maintained course:</strong> Challenging but fun for all skill levels</li>
               <li><strong>Evening lighting:</strong> Play after sunset</li>
               <li><strong>Family-friendly competition:</strong> Great for photos and memories</li>
@@ -299,13 +299,41 @@ export default function Top10ThingsWindsorIslandResort() {
               <figcaption className="text-center text-sm text-gray-500 mt-2">The clubhouse and poolside bar—the social hub of the resort.</figcaption>
             </figure>
             <p className="text-gray-700 mb-4">
-              The Windsor Island clubhouse is your home base for resort activities. It&apos;s air-conditioned, spacious, and serves as the social hub of the community—complete with a poolside bar, arcade gaming zone, and the new rock wall.
+              The Windsor Island clubhouse is your home base for resort activities. It&apos;s air-conditioned, spacious, and serves as the social hub of the community—complete with a poolside bar, an arcade gaming zone, and the new rock wall. Note that a few clubhouse attractions—mini golf, the arcade, and the climbing wall—carry a small activity fee and aren&apos;t included with your stay.
             </p>
             <ul className="list-disc pl-6 mb-6 text-gray-700 space-y-2">
               <li><strong>Comfortable seating areas:</strong> Escape the Florida heat</li>
               <li><strong>Activity scheduling:</strong> Check for special events</li>
               <li><strong>Restroom facilities:</strong> Convenient for pool days</li>
               <li><strong>Community bulletin board:</strong> Local tips and recommendations</li>
+            </ul>
+
+            <h2 className="text-3xl font-bold text-gray-900 mt-8 mb-4">New: Reserve a Poolside Daybed</h2>
+            <figure className="my-6">
+              <img
+                src="/images/blog/resort-daybed.jpg"
+                alt="Striped cushioned poolside daybeds beside the pool at Windsor Island Resort"
+                loading="lazy"
+                className="w-full rounded-xl shadow-md"
+              />
+              <figcaption className="text-center text-sm text-gray-500 mt-2">Reserve a shaded poolside daybed for the ultimate resort day.</figcaption>
+            </figure>
+            <p className="text-gray-700 mb-4">
+              Want to upgrade your pool day? Comfortable poolside daybeds are now available to rent for just <strong>$50 per day</strong>, paid directly to the resort. Starting <strong>September 4, 2025</strong>, guests can reserve a daybed in two convenient ways:
+            </p>
+            <ul className="list-disc pl-6 mb-6 text-gray-700 space-y-2">
+              <li>
+                <strong>Online:</strong> Reserve through Beachy at{' '}
+                <a
+                  href="https://windsor-island.by.beachyapp.com/widget/default"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary-600 hover:text-primary-700 font-medium break-words"
+                >
+                  windsor-island.by.beachyapp.com
+                </a>
+              </li>
+              <li><strong>Front desk:</strong> Reservations can also be made directly with the resort staff</li>
             </ul>
 
             <h2 className="text-3xl font-bold text-gray-900 mt-8 mb-4">Planning Your Windsor Island Resort Stay</h2>
@@ -342,7 +370,7 @@ export default function Top10ThingsWindsorIslandResort() {
 
             <h3 className="text-2xl font-bold text-gray-900 mt-6 mb-3">Are the resort amenities included with a vacation rental?</h3>
             <p className="text-gray-700 mb-4">
-              Yes. When you book a vacation home at Windsor Island Resort—like Spellbound Haven—your stay includes free access to the pool, lazy river, water slides, splash pad, mini golf, sports courts, fitness center, and clubhouse.
+              Yes. When you book a vacation home at Windsor Island Resort—like Spellbound Haven—your stay includes free access to the pool, lazy river, water slides, splash pad, sports courts, fitness center, and clubhouse. A few attractions—mini golf, the arcade, and the climbing wall—carry a small activity fee paid at the clubhouse.
             </p>
 
             <h3 className="text-2xl font-bold text-gray-900 mt-6 mb-3">Is Windsor Island Resort good for families with young kids?</h3>
