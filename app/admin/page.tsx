@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { CalendarIcon, Users, Ban, Settings, Star, FileText, FileSignature, Download, Wrench, BarChart3 } from 'lucide-react'
 import dynamic from 'next/dynamic'
 import jsPDF from 'jspdf'
@@ -128,6 +128,16 @@ function formatDateForDisplay(date: string | Date): string {
   return `${year}-${month}-${day}`;
 }
 
+function getYearFromDateString(date: string): number {
+  return parseInt(formatDateForDisplay(date).slice(0, 4), 10)
+}
+
+function blockOverlapsYear(block: DateBlock, year: number): boolean {
+  const startYear = getYearFromDateString(block.start_date)
+  const endYear = getYearFromDateString(block.end_date)
+  return startYear <= year && endYear >= year
+}
+
 interface Booking {
   id: number
   check_in_date: string
@@ -243,6 +253,7 @@ export default function AdminDashboard() {
   
   const [bookings, setBookings] = useState<Booking[]>([])
   const [dateBlocks, setDateBlocks] = useState<DateBlock[]>([])
+  const [dateBlocksYear, setDateBlocksYear] = useState(new Date().getFullYear())
   const [reviews, setReviews] = useState<Review[]>([])
   const [invoices, setInvoices] = useState<Invoice[]>([])
   const [rentalAgreements, setRentalAgreements] = useState<RentalAgreement[]>([])
@@ -356,6 +367,18 @@ export default function AdminDashboard() {
   }
   const [occupancyData, setOccupancyData] = useState<OccupancyData | null>(null)
   const [occupancyYear, setOccupancyYear] = useState(new Date().getFullYear())
+
+  const filteredDateBlocks = useMemo(() => {
+    return dateBlocks
+      .filter((block) => blockOverlapsYear(block, dateBlocksYear))
+      .sort((a, b) => {
+        const startDiff = formatDateForDisplay(b.start_date).localeCompare(formatDateForDisplay(a.start_date))
+        if (startDiff !== 0) return startDiff
+        const createdA = a.created_at || ''
+        const createdB = b.created_at || ''
+        return createdB.localeCompare(createdA)
+      })
+  }, [dateBlocks, dateBlocksYear])
 
   // Rental agreement state
   const [rentalAgreementTab, setRentalAgreementTab] = useState<'create' | 'view'>('create')
@@ -499,7 +522,13 @@ export default function AdminDashboard() {
       const data = await response.json()
       
       if (data.success) {
-        alert(`✅ Successfully synced ${data.bookedDates?.length || 0} Airbnb bookings!`)
+        const added = data.added ?? 0
+        const removed = data.removed ?? 0
+        alert(
+          added === 0 && removed === 0
+            ? '✅ Sync complete — calendar is already up to date.'
+            : `✅ Sync complete: ${added} new booking${added === 1 ? '' : 's'} added${removed > 0 ? `, ${removed} cancelled booking${removed === 1 ? '' : 's'} removed` : ''}.`
+        )
         fetchAdminData()
         fetchLastSync()
       } else {
@@ -537,7 +566,13 @@ export default function AdminDashboard() {
       const data = await response.json()
       
       if (data.success) {
-        alert(`✅ Successfully synced ${data.bookedDates?.length || 0} VRBO bookings!`)
+        const added = data.added ?? 0
+        const removed = data.removed ?? 0
+        alert(
+          added === 0 && removed === 0
+            ? '✅ Sync complete — calendar is already up to date.'
+            : `✅ Sync complete: ${added} new booking${added === 1 ? '' : 's'} added${removed > 0 ? `, ${removed} cancelled booking${removed === 1 ? '' : 's'} removed` : ''}.`
+        )
         fetchAdminData()
         fetchLastSync()
       } else {
@@ -1663,9 +1698,26 @@ export default function AdminDashboard() {
             {activeTab === 'calendar' && (
               <div className="space-y-8">
                 <div>
-                  <div className="flex justify-between items-center mb-6">
+                  <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
                     <h2 className="text-2xl font-bold text-gray-800">Block Dates</h2>
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex items-center gap-2 mr-2">
+                        <button
+                          type="button"
+                          onClick={() => setDateBlocksYear(prev => prev - 1)}
+                          className="px-3 py-1.5 bg-gray-200 hover:bg-gray-300 rounded-lg font-medium text-sm transition"
+                        >
+                          &larr;
+                        </button>
+                        <span className="text-lg font-bold text-gray-800 min-w-[60px] text-center">{dateBlocksYear}</span>
+                        <button
+                          type="button"
+                          onClick={() => setDateBlocksYear(prev => prev + 1)}
+                          className="px-3 py-1.5 bg-gray-200 hover:bg-gray-300 rounded-lg font-medium text-sm transition"
+                        >
+                          &rarr;
+                        </button>
+                      </div>
                       <button
                         onClick={async () => {
                           if (!confirm('Remove all duplicate date blocks?')) return;
@@ -1822,10 +1874,10 @@ export default function AdminDashboard() {
                   <div className="space-y-3">
                     {loading ? (
                       <p className="text-gray-500 text-center py-8">Loading date blocks...</p>
-                    ) : dateBlocks.length === 0 ? (
-                      <p className="text-gray-500 text-center py-8">No date blocks</p>
+                    ) : filteredDateBlocks.length === 0 ? (
+                      <p className="text-gray-500 text-center py-8">No date blocks for {dateBlocksYear}</p>
                     ) : (
-                      dateBlocks.map((block) => {
+                      filteredDateBlocks.map((block) => {
                         const leadDays = block.booking_date
                           ? Math.round((new Date(block.start_date.split('T')[0]).getTime() - new Date(block.booking_date.split('T')[0]).getTime()) / 86400000)
                           : null

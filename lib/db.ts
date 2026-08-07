@@ -314,7 +314,7 @@ export async function createDateBlock(block: DateBlock): Promise<DateBlock> {
 
 export async function getAllDateBlocks(): Promise<DateBlock[]> {
   const result = await sql`
-    SELECT * FROM date_blocks ORDER BY start_date ASC
+    SELECT * FROM date_blocks ORDER BY start_date DESC, created_at DESC
   `;
   return result.rows as DateBlock[];
 }
