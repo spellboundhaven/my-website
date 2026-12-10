@@ -38,6 +38,7 @@ export default function RentalAgreementForm() {
     guest_address: '',
     num_adults: '',
     num_children: '',
+    drivers: [{ first_name: '', last_name: '' }],
     additional_adults: [{ first_name: '', last_name: '' }],
     num_vehicles: '',
     security_deposit_authorized: false,
@@ -78,28 +79,37 @@ export default function RentalAgreementForm() {
     setFormData(prev => ({ ...prev, [name]: value }))
   }
 
-  const handleAdditionalAdultChange = (index: number, field: string, value: string) => {
-    const newAdults = [...formData.additional_adults]
-    newAdults[index] = { ...newAdults[index], [field]: value }
-    setFormData(prev => ({ ...prev, additional_adults: newAdults }))
+  const handleNameListChange = (
+    listKey: 'drivers' | 'additional_adults',
+    index: number,
+    field: string,
+    value: string
+  ) => {
+    setFormData(prev => {
+      const list = [...prev[listKey]]
+      list[index] = { ...list[index], [field]: value }
+      return { ...prev, [listKey]: list }
+    })
   }
 
-  const addAdditionalAdult = () => {
-    if (formData.additional_adults.length < 20) {
-      setFormData(prev => ({
+  const addNameListEntry = (listKey: 'drivers' | 'additional_adults', max = 20) => {
+    setFormData(prev => {
+      if (prev[listKey].length >= max) return prev
+      return {
         ...prev,
-        additional_adults: [...prev.additional_adults, { first_name: '', last_name: '' }]
-      }))
-    }
+        [listKey]: [...prev[listKey], { first_name: '', last_name: '' }]
+      }
+    })
   }
 
-  const removeAdditionalAdult = (index: number) => {
-    if (formData.additional_adults.length > 1) {
-      setFormData(prev => ({
+  const removeNameListEntry = (listKey: 'drivers' | 'additional_adults', index: number) => {
+    setFormData(prev => {
+      if (prev[listKey].length <= 1) return prev
+      return {
         ...prev,
-        additional_adults: prev.additional_adults.filter((_, i) => i !== index)
-      }))
-    }
+        [listKey]: prev[listKey].filter((_, i) => i !== index)
+      }
+    })
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -140,6 +150,9 @@ export default function RentalAgreementForm() {
           guest_address: formData.guest_address,
           num_adults: parseInt(formData.num_adults),
           num_children: parseInt(formData.num_children),
+          drivers: formData.drivers
+            .filter(d => d.first_name.trim() || d.last_name.trim())
+            .map(d => ({ name: `${d.first_name} ${d.last_name}`.trim() })),
           additional_adults: formData.additional_adults
             .filter(a => a.first_name.trim() || a.last_name.trim())
             .map(a => ({ name: `${a.first_name} ${a.last_name}`.trim() })),
@@ -352,33 +365,83 @@ export default function RentalAgreementForm() {
                   </div>
                 </div>
 
+                {/* Drivers */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Driver Names (Optional)
+                  </label>
+                  <p className="text-xs text-gray-500 mb-3">
+                    List adults who will drive vehicles during the stay (up to 5). Include yourself if you will be driving.
+                  </p>
+                  <div className="space-y-3">
+                    {formData.drivers.map((driver, index) => (
+                      <div key={index} className="flex gap-2 items-center">
+                        <input
+                          type="text"
+                          value={driver.first_name}
+                          onChange={(e) => handleNameListChange('drivers', index, 'first_name', e.target.value)}
+                          placeholder="First name"
+                          className="flex-1 px-3 py-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                        />
+                        <input
+                          type="text"
+                          value={driver.last_name}
+                          onChange={(e) => handleNameListChange('drivers', index, 'last_name', e.target.value)}
+                          placeholder="Last name"
+                          className="flex-1 px-3 py-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                        />
+                        {formData.drivers.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() => removeNameListEntry('drivers', index)}
+                            className="text-sm text-red-600 hover:text-red-800 px-2 whitespace-nowrap"
+                          >
+                            Remove
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                    {formData.drivers.length < 5 && (
+                      <button
+                        type="button"
+                        onClick={() => addNameListEntry('drivers', 5)}
+                        className="w-full py-2 px-4 border-2 border-dashed border-gray-300 rounded-lg text-sm text-gray-600 hover:border-indigo-500 hover:text-indigo-600 transition duration-200"
+                      >
+                        + Add Another Driver
+                      </button>
+                    )}
+                  </div>
+                </div>
+
                 {/* Additional Adults */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
                     Additional Adult Names (Optional)
                   </label>
-                  <p className="text-xs text-gray-500 mb-3">Add names of other adults staying at the property (up to 20)</p>
+                  <p className="text-xs text-gray-500 mb-3">
+                    List other adults staying at the property who are not drivers (up to 20)
+                  </p>
                   <div className="space-y-3">
                     {formData.additional_adults.map((adult, index) => (
                       <div key={index} className="flex gap-2 items-center">
                         <input
                           type="text"
                           value={adult.first_name}
-                          onChange={(e) => handleAdditionalAdultChange(index, 'first_name', e.target.value)}
+                          onChange={(e) => handleNameListChange('additional_adults', index, 'first_name', e.target.value)}
                           placeholder="First name"
                           className="flex-1 px-3 py-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                         />
                         <input
                           type="text"
                           value={adult.last_name}
-                          onChange={(e) => handleAdditionalAdultChange(index, 'last_name', e.target.value)}
+                          onChange={(e) => handleNameListChange('additional_adults', index, 'last_name', e.target.value)}
                           placeholder="Last name"
                           className="flex-1 px-3 py-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                         />
                         {formData.additional_adults.length > 1 && (
                           <button
                             type="button"
-                            onClick={() => removeAdditionalAdult(index)}
+                            onClick={() => removeNameListEntry('additional_adults', index)}
                             className="text-sm text-red-600 hover:text-red-800 px-2 whitespace-nowrap"
                           >
                             Remove
@@ -389,7 +452,7 @@ export default function RentalAgreementForm() {
                     {formData.additional_adults.length < 20 && (
                       <button
                         type="button"
-                        onClick={addAdditionalAdult}
+                        onClick={() => addNameListEntry('additional_adults')}
                         className="w-full py-2 px-4 border-2 border-dashed border-gray-300 rounded-lg text-sm text-gray-600 hover:border-indigo-500 hover:text-indigo-600 transition duration-200"
                       >
                         + Add Another Adult

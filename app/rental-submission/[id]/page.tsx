@@ -28,6 +28,10 @@ interface AdditionalAdult {
   name: string
 }
 
+interface Driver {
+  name: string
+}
+
 interface Submission {
   id: number
   agreement_id: string
@@ -37,6 +41,7 @@ interface Submission {
   guest_address?: string
   num_adults: number
   num_children: number
+  drivers?: Driver[]
   additional_adults?: AdditionalAdult[]
   vehicles?: Vehicle[]
   num_vehicles?: number
@@ -158,6 +163,20 @@ export default function ViewRentalSubmission() {
               )}
               <p><span className="font-medium">Guests:</span> {submission.num_adults} Adult(s), {submission.num_children} Child(ren)</p>
             </div>
+
+            {/* Drivers */}
+            {submission.drivers && submission.drivers.length > 0 && (
+              <div className="mt-4 pt-4 border-t border-gray-200">
+                <p className="font-medium mb-2">Driver Names:</p>
+                <div className="space-y-1">
+                  {submission.drivers.map((driver, idx) => (
+                    <p key={idx} className="text-sm text-gray-700 ml-2">
+                      {idx + 1}. {driver.name}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Additional Adult Names */}
             {submission.additional_adults && submission.additional_adults.length > 0 && (

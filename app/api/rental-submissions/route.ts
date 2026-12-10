@@ -14,6 +14,7 @@ export async function POST(request: NextRequest) {
       guest_address,
       num_adults,
       num_children,
+      drivers,
       additional_adults,
       vehicles,
       num_vehicles,
@@ -40,6 +41,7 @@ export async function POST(request: NextRequest) {
       guest_address,
       num_adults: num_adults || 0,
       num_children: num_children || 0,
+      drivers: drivers || [],
       additional_adults: additional_adults || [],
       vehicles: vehicles || [],
       num_vehicles: num_vehicles || 0,
@@ -89,6 +91,8 @@ export async function POST(request: NextRequest) {
                 <p><strong>Name:</strong> ${guest_name}</p>
                 <p><strong>Email:</strong> ${guest_email}</p>
                 <p><strong>Guests:</strong> ${num_adults || 0} Adult(s), ${num_children || 0} Child(ren)</p>
+                ${drivers && drivers.length > 0 ? `<p><strong>Drivers:</strong> ${drivers.map((d: { name: string }) => d.name).join(', ')}</p>` : ''}
+                ${additional_adults && additional_adults.length > 0 ? `<p><strong>Additional Adults:</strong> ${additional_adults.map((a: { name: string }) => a.name).join(', ')}</p>` : ''}
                 <p><strong>Number of Vehicles:</strong> ${vehicleInfo}</p>
               </div>
               

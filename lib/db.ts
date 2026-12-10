@@ -869,6 +869,10 @@ export interface AdditionalAdult {
   name: string;
 }
 
+export interface Driver {
+  name: string;
+}
+
 export interface RentalSubmission {
   id?: number;
   agreement_id: string;
@@ -878,6 +882,7 @@ export interface RentalSubmission {
   guest_address?: string;
   num_adults: number;
   num_children: number;
+  drivers?: Driver[];
   additional_adults?: AdditionalAdult[];
   vehicles?: Vehicle[];
   num_vehicles?: number;
@@ -930,6 +935,7 @@ export async function initRentalAgreementTables() {
         guest_address TEXT,
         num_adults INTEGER DEFAULT 0,
         num_children INTEGER DEFAULT 0,
+        drivers JSONB,
         additional_adults JSONB,
         vehicles JSONB,
         num_vehicles INTEGER DEFAULT 0,
@@ -1004,6 +1010,16 @@ export async function initRentalAgreementTables() {
       console.log('Note: num_vehicles column may already exist');
     }
 
+    // Add drivers column to rental_submissions
+    try {
+      await sql`
+        ALTER TABLE rental_submissions 
+        ADD COLUMN IF NOT EXISTS drivers JSONB
+      `;
+    } catch (alterError) {
+      console.log('Note: drivers column may already exist');
+    }
+
     console.log('Rental agreement database tables initialized successfully');
   } catch (error) {
     console.error('Error initializing rental agreement database tables:', error);
@@ -1067,7 +1083,7 @@ export async function createRentalSubmission(submission: RentalSubmission): Prom
   const result = await sql`
     INSERT INTO rental_submissions (
       agreement_id, guest_name, guest_email, guest_phone, guest_address,
-      num_adults, num_children, additional_adults, vehicles, num_vehicles, security_deposit_authorized,
+      num_adults, num_children, drivers, additional_adults, vehicles, num_vehicles, security_deposit_authorized,
       damage_protection_choice, electronic_signature_agreed, signature_data, check_in_date, check_out_date, view_token, submitted_at
     )
     VALUES (
@@ -1078,6 +1094,7 @@ export async function createRentalSubmission(submission: RentalSubmission): Prom
       ${submission.guest_address || null},
       ${submission.num_adults || 0},
       ${submission.num_children || 0},
+      ${JSON.stringify(submission.drivers || [])},
       ${JSON.stringify(submission.additional_adults || [])},
       ${JSON.stringify(submission.vehicles || [])},
       ${submission.num_vehicles || 0},
@@ -1094,6 +1111,9 @@ export async function createRentalSubmission(submission: RentalSubmission): Prom
   `;
   const row = result.rows[0];
   // Parse JSON back to arrays
+  if (row.drivers && typeof row.drivers === 'string') {
+    row.drivers = JSON.parse(row.drivers);
+  }
   if (row.additional_adults && typeof row.additional_adults === 'string') {
     row.additional_adults = JSON.parse(row.additional_adults);
   }
@@ -1112,6 +1132,7 @@ export async function getRentalSubmissionsByAgreement(agreementId: string): Prom
   // Parse JSON for each row
   return result.rows.map(row => ({
     ...row,
+    drivers: typeof row.drivers === 'string' ? JSON.parse(row.drivers) : row.drivers,
     additional_adults: typeof row.additional_adults === 'string' ? JSON.parse(row.additional_adults) : row.additional_adults,
     vehicles: typeof row.vehicles === 'string' ? JSON.parse(row.vehicles) : row.vehicles
   })) as RentalSubmission[];
@@ -1124,6 +1145,7 @@ export async function getAllRentalSubmissions(): Promise<RentalSubmission[]> {
   // Parse JSON for each row
   return result.rows.map(row => ({
     ...row,
+    drivers: typeof row.drivers === 'string' ? JSON.parse(row.drivers) : row.drivers,
     additional_adults: typeof row.additional_adults === 'string' ? JSON.parse(row.additional_adults) : row.additional_adults,
     vehicles: typeof row.vehicles === 'string' ? JSON.parse(row.vehicles) : row.vehicles
   })) as RentalSubmission[];
@@ -1137,6 +1159,9 @@ export async function getRentalSubmissionByViewToken(viewToken: string): Promise
   
   const row = result.rows[0];
   // Parse JSON
+  if (row.drivers && typeof row.drivers === 'string') {
+    row.drivers = JSON.parse(row.drivers);
+  }
   if (row.additional_adults && typeof row.additional_adults === 'string') {
     row.additional_adults = JSON.parse(row.additional_adults);
   }
