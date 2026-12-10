@@ -17,6 +17,7 @@ export default function Footer() {
   ]
 
   const policies = [
+    { name: 'Welcome Book', href: '/welcome' },
     { name: 'House Rules', href: '/policies#house-rules' },
     { name: 'Cancellation Policy', href: '/policies#cancellation-policy' },
     { name: 'Damage Protection', href: '/policies#damage-protection' },
