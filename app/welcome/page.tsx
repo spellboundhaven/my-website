@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { cookies } from 'next/headers'
-import { redirect } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
 import type { Metadata } from 'next'
 import {
@@ -8,6 +7,7 @@ import {
   isValidWelcomeAuthToken,
 } from '@/lib/welcome-auth'
 import WelcomeGate from './WelcomeGate'
+import WelcomeGuide from './WelcomeGuide'
 
 export const metadata: Metadata = {
   title: 'Welcome Book | Guest Guide | Spellbound Haven',
@@ -19,17 +19,11 @@ export const metadata: Metadata = {
   },
 }
 
-const WELCOME_PDF_URL = '/welcome-book.pdf'
-
 export default async function WelcomePage() {
   const cookieStore = await cookies()
   const isAuthenticated = isValidWelcomeAuthToken(
     cookieStore.get(WELCOME_AUTH_COOKIE)?.value
   )
-
-  if (isAuthenticated) {
-    redirect(WELCOME_PDF_URL)
-  }
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -45,8 +39,8 @@ export default async function WelcomePage() {
         </div>
       </div>
 
-      <div className="container-max py-10 md:py-12">
-        <WelcomeGate />
+      <div className="container-max py-8 md:py-12">
+        {isAuthenticated ? <WelcomeGuide /> : <WelcomeGate />}
       </div>
     </div>
   )

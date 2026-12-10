@@ -1,9 +1,11 @@
 'use client'
 
 import { FormEvent, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { Lock } from 'lucide-react'
 
 export default function WelcomeGate() {
+  const router = useRouter()
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -27,8 +29,7 @@ export default function WelcomeGate() {
         return
       }
 
-      // Native browser PDF view (same as opening /welcome-book.pdf directly)
-      window.location.assign('/welcome-book.pdf')
+      router.refresh()
     } catch {
       setError('Something went wrong. Please try again.')
       setLoading(false)
