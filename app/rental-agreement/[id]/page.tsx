@@ -371,7 +371,7 @@ export default function RentalAgreementForm() {
                     Driver Names (Optional)
                   </label>
                   <p className="text-xs text-gray-500 mb-3">
-                    List adults who will drive vehicles during the stay (up to 5). Include yourself if you will be driving.
+                    List adults who will drive vehicles during the initial check-in (up to 5). Include yourself if you will be driving.
                   </p>
                   <div className="space-y-3">
                     {formData.drivers.map((driver, index) => (
