@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import { Download } from 'lucide-react'
+import { Download, ExternalLink } from 'lucide-react'
 import {
   welcomeGuideMeta,
   welcomeGuideTabs,
@@ -16,21 +16,30 @@ export default function WelcomeGuide() {
 
   return (
     <div className="max-w-6xl mx-auto">
-      <header className="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-        <div>
-          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 font-serif">
-            {welcomeGuideMeta.title}
-          </h1>
-          <p className="text-gray-600 mt-1">{welcomeGuideMeta.subtitle}</p>
+      <header className="mb-6 text-center">
+        <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 font-serif">
+          {welcomeGuideMeta.title}
+        </h1>
+        <p className="text-gray-600 mt-1">{welcomeGuideMeta.subtitle}</p>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+          <a
+            href={welcomeGuideMeta.pdfUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-lg font-medium text-sm transition-colors"
+          >
+            <ExternalLink className="w-4 h-4" />
+            {welcomeGuideMeta.viewLabel}
+          </a>
+          <a
+            href={welcomeGuideMeta.pdfUrl}
+            download="Spellbound-Haven-Welcome-Book.pdf"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white hover:bg-gray-50 text-gray-800 border border-gray-300 rounded-lg font-medium text-sm transition-colors"
+          >
+            <Download className="w-4 h-4" />
+            {welcomeGuideMeta.downloadLabel}
+          </a>
         </div>
-        <a
-          href={welcomeGuideMeta.pdfUrl}
-          download="Spellbound-Haven-Welcome-Book.pdf"
-          className="inline-flex items-center justify-center gap-2 self-start px-4 py-2.5 bg-white hover:bg-gray-50 text-gray-800 border border-gray-300 rounded-lg font-medium text-sm transition-colors"
-        >
-          <Download className="w-4 h-4" />
-          {welcomeGuideMeta.pdfLabel}
-        </a>
       </header>
 
       <div className="flex flex-col md:flex-row gap-4 md:gap-6 md:items-start">

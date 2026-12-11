@@ -9,7 +9,8 @@ export const welcomeGuideMeta = {
   title: 'Welcome Book',
   subtitle: 'Your guide to Spellbound Haven',
   pdfUrl: '/welcome-book.pdf',
-  pdfLabel: 'Download PDF',
+  viewLabel: 'View PDF',
+  downloadLabel: 'Download PDF',
 }
 
 /** Map tabs to Canva PDF pages (usually 1–2 pages each). */
