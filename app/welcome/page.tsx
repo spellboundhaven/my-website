@@ -27,19 +27,14 @@ export default async function WelcomePage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="bg-white shadow-sm">
-        <div className="container-max py-6">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-primary-600 hover:text-primary-700 font-medium"
-          >
-            <ArrowLeft className="w-5 h-5" />
-            Back to Home
-          </Link>
-        </div>
-      </div>
-
-      <div className="container-max py-8 md:py-12">
+      <div className="container-max pt-4 pb-8 md:pb-12">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 text-sm text-primary-600 hover:text-primary-700 font-medium mb-6"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Back to Home
+        </Link>
         {isAuthenticated ? <WelcomeGuide /> : <WelcomeGate />}
       </div>
     </div>
