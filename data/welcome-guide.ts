@@ -7,7 +7,7 @@ export interface WelcomeTab {
 
 export const welcomeGuideMeta = {
   title: 'Welcome Book',
-  subtitle: 'Your guide to Spellbound Haven',
+  subtitle: 'Your guide to Spellbound Haven, your home away from home',
   pdfUrl: '/welcome-book.pdf',
   viewLabel: 'View PDF',
   downloadLabel: 'Download PDF',
