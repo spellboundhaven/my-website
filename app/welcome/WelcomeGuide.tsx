@@ -68,7 +68,7 @@ export default function WelcomeGuide() {
           {activeTab.pages.map((page) => (
             <div
               key={page}
-              className="mx-auto w-full max-w-[75%] overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm"
+              className="mx-auto w-full max-w-[50%] overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm"
             >
               <Image
                 src={welcomePageImage(page)}
@@ -77,7 +77,7 @@ export default function WelcomeGuide() {
                 height={1508}
                 className="w-full h-auto"
                 priority={page === activeTab.pages[0]}
-                sizes="(max-width: 768px) 75vw, 540px"
+                sizes="(max-width: 768px) 50vw, 400px"
               />
             </div>
           ))}

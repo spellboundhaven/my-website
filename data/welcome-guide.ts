@@ -15,7 +15,7 @@ export const welcomeGuideMeta = {
 /** Map tabs to Canva PDF pages (usually 1–2 pages each). */
 export const welcomeGuideTabs: WelcomeTab[] = [
   { id: 'welcome', label: 'Welcome', pages: [2] },
-  { id: 'host', label: 'I Am Your Host', pages: [4] },
+  { id: 'host', label: 'Host Info', pages: [4] },
   { id: 'check-in', label: 'Check-in / Out', pages: [5] },
   { id: 'arrival', label: 'Arrival Info', pages: [6] },
   { id: 'wifi', label: 'Wi‑Fi', pages: [7] },
