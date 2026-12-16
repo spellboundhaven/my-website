@@ -13,6 +13,32 @@ export const formatDateForDisplay = (dateString?: string): string => {
   });
 };
 
+/** Resolve a guest/driver name from `{ name }` or `{ first_name, last_name }` shapes. */
+export const formatPersonName = (
+  person?: { name?: string; first_name?: string; last_name?: string } | string | null
+): string => {
+  if (!person) return ''
+  if (typeof person === 'string') return person.trim()
+  if (person.name?.trim()) return person.name.trim()
+  return `${person.first_name || ''} ${person.last_name || ''}`.trim()
+}
+
+/** Normalize JSONB name lists that may arrive as arrays, strings, or mixed shapes. */
+export const normalizePersonList = (value: unknown): string[] => {
+  let list: unknown = value
+  if (typeof list === 'string') {
+    try {
+      list = JSON.parse(list)
+    } catch {
+      return list.trim() ? [list.trim()] : []
+    }
+  }
+  if (!Array.isArray(list)) return []
+  return list
+    .map((entry) => formatPersonName(entry as { name?: string; first_name?: string; last_name?: string } | string))
+    .filter(Boolean)
+}
+
 // Utility function to ensure date is stored in YYYY-MM-DD format
 export const normalizeDateString = (dateString: string): string => {
   if (!dateString) return '';

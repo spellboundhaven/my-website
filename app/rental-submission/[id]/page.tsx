@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
-import { formatDateForDisplay } from '@/lib/utils'
+import { formatDateForDisplay, normalizePersonList } from '@/lib/utils'
 import RichTextContent from '@/components/RichTextContent'
 
 interface Agreement {
@@ -164,33 +164,39 @@ export default function ViewRentalSubmission() {
               <p><span className="font-medium">Guests:</span> {submission.num_adults} Adult(s), {submission.num_children} Child(ren)</p>
             </div>
 
-            {/* Drivers */}
-            {submission.drivers && submission.drivers.length > 0 && (
-              <div className="mt-4 pt-4 border-t border-gray-200">
-                <p className="font-medium mb-2">Driver Names:</p>
-                <div className="space-y-1">
-                  {submission.drivers.map((driver, idx) => (
-                    <p key={idx} className="text-sm text-gray-700 ml-2">
-                      {idx + 1}. {driver.name}
-                    </p>
-                  ))}
-                </div>
-              </div>
-            )}
+            {(() => {
+              const driverNames = normalizePersonList(submission.drivers)
+              const additionalNames = normalizePersonList(submission.additional_adults)
+              return (
+                <>
+                  {driverNames.length > 0 && (
+                    <div className="mt-4 pt-4 border-t border-gray-200">
+                      <p className="font-medium mb-2">Driver Names:</p>
+                      <div className="space-y-1">
+                        {driverNames.map((name, idx) => (
+                          <p key={idx} className="text-sm text-gray-700 ml-2">
+                            {idx + 1}. {name}
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+                  )}
 
-            {/* Additional Adult Names */}
-            {submission.additional_adults && submission.additional_adults.length > 0 && (
-              <div className="mt-4 pt-4 border-t border-gray-200">
-                <p className="font-medium mb-2">Additional Adult Names:</p>
-                <div className="space-y-1">
-                  {submission.additional_adults.map((adult, idx) => (
-                    <p key={idx} className="text-sm text-gray-700 ml-2">
-                      {idx + 1}. {adult.name}
-                    </p>
-                  ))}
-                </div>
-              </div>
-            )}
+                  {additionalNames.length > 0 && (
+                    <div className="mt-4 pt-4 border-t border-gray-200">
+                      <p className="font-medium mb-2">Additional Adult Names:</p>
+                      <div className="space-y-1">
+                        {additionalNames.map((name, idx) => (
+                          <p key={idx} className="text-sm text-gray-700 ml-2">
+                            {idx + 1}. {name}
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </>
+              )
+            })()}
 
             {/* Vehicle Information */}
             {(() => {

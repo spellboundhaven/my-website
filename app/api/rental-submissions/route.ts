@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createRentalSubmission, getAllRentalSubmissions, getRentalSubmissionsByAgreement, deleteRentalSubmission, initDatabase, getRentalAgreement } from '@/lib/db';
+import { normalizePersonList } from '@/lib/utils';
 import { Resend } from 'resend';
 
 export async function POST(request: NextRequest) {
@@ -68,6 +69,8 @@ export async function POST(request: NextRequest) {
         // Format vehicle information (count only)
         const vehicleCount = num_vehicles || (vehicles ? vehicles.length : 0);
         const vehicleInfo = vehicleCount > 0 ? `${vehicleCount}` : 'None';
+        const driverNames = normalizePersonList(drivers);
+        const additionalNames = normalizePersonList(additional_adults);
 
         // Create HTML email content
         const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://spellboundhaven.com';
@@ -91,8 +94,8 @@ export async function POST(request: NextRequest) {
                 <p><strong>Name:</strong> ${guest_name}</p>
                 <p><strong>Email:</strong> ${guest_email}</p>
                 <p><strong>Guests:</strong> ${num_adults || 0} Adult(s), ${num_children || 0} Child(ren)</p>
-                ${drivers && drivers.length > 0 ? `<p><strong>Drivers:</strong> ${drivers.map((d: { name: string }) => d.name).join(', ')}</p>` : ''}
-                ${additional_adults && additional_adults.length > 0 ? `<p><strong>Additional Adults:</strong> ${additional_adults.map((a: { name: string }) => a.name).join(', ')}</p>` : ''}
+                ${driverNames.length > 0 ? `<p><strong>Drivers:</strong> ${driverNames.join(', ')}</p>` : ''}
+                ${additionalNames.length > 0 ? `<p><strong>Additional Adults:</strong> ${additionalNames.join(', ')}</p>` : ''}
                 <p><strong>Number of Vehicles:</strong> ${vehicleInfo}</p>
               </div>
               

@@ -5,6 +5,7 @@ import { CalendarIcon, Users, Ban, Settings, Star, FileText, FileSignature, Down
 import dynamic from 'next/dynamic'
 import jsPDF from 'jspdf'
 import RichTextContent from '@/components/RichTextContent'
+import { normalizePersonList } from '@/lib/utils'
 
 const RichTextEditor = dynamic(() => import('@/components/RichTextEditor'), { ssr: false })
 
@@ -3356,23 +3357,39 @@ export default function AdminDashboard() {
                                       <div className="text-xs">{submission.guest_phone}</div>
                                     </div>
                                   </td>
-                                  <td className="px-4 py-3 text-sm text-gray-600">
-                                    <div className="space-y-1">
-                                      <div>{submission.num_adults} Adult{submission.num_adults !== 1 ? 's' : ''}</div>
-                                      <div>{submission.num_children} Child{submission.num_children !== 1 ? 'ren' : ''}</div>
-                                      {submission.drivers && submission.drivers.length > 0 && (
-                                        <div className="mt-1 text-xs text-gray-500">
-                                          <span className="font-medium">Drivers:</span>{' '}
-                                          {submission.drivers.map(d => d.name).join(', ')}
+                                  <td className="px-4 py-3 text-sm text-gray-600 min-w-[220px]">
+                                    {(() => {
+                                      const driverNames = normalizePersonList(submission.drivers)
+                                      const additionalNames = normalizePersonList(submission.additional_adults)
+                                      return (
+                                        <div className="space-y-2">
+                                          <div>
+                                            <div>{submission.num_adults} Adult{submission.num_adults !== 1 ? 's' : ''}</div>
+                                            <div>{submission.num_children} Child{submission.num_children !== 1 ? 'ren' : ''}</div>
+                                          </div>
+                                          {driverNames.length > 0 && (
+                                            <div className="text-xs text-gray-700">
+                                              <div className="font-semibold text-indigo-700">Drivers ({driverNames.length})</div>
+                                              <ul className="mt-0.5 list-disc list-inside space-y-0.5">
+                                                {driverNames.map((name, idx) => (
+                                                  <li key={`driver-${idx}`}>{name}</li>
+                                                ))}
+                                              </ul>
+                                            </div>
+                                          )}
+                                          {additionalNames.length > 0 && (
+                                            <div className="text-xs text-gray-700">
+                                              <div className="font-semibold text-gray-800">Additional adults ({additionalNames.length})</div>
+                                              <ul className="mt-0.5 list-disc list-inside space-y-0.5">
+                                                {additionalNames.map((name, idx) => (
+                                                  <li key={`adult-${idx}`}>{name}</li>
+                                                ))}
+                                              </ul>
+                                            </div>
+                                          )}
                                         </div>
-                                      )}
-                                      {submission.additional_adults && submission.additional_adults.length > 0 && (
-                                        <div className="mt-1 text-xs text-gray-500">
-                                          <span className="font-medium">Additional:</span>{' '}
-                                          {submission.additional_adults.map(a => a.name).join(', ')}
-                                        </div>
-                                      )}
-                                    </div>
+                                      )
+                                    })()}
                                   </td>
                                   <td className="px-4 py-3 text-sm text-gray-600">
                                     {(() => {

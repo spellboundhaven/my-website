@@ -1110,17 +1110,29 @@ export async function createRentalSubmission(submission: RentalSubmission): Prom
     RETURNING *
   `;
   const row = result.rows[0];
-  // Parse JSON back to arrays
-  if (row.drivers && typeof row.drivers === 'string') {
-    row.drivers = JSON.parse(row.drivers);
+  return parseRentalSubmissionRow(row);
+}
+
+function parseJsonField(value: unknown): unknown {
+  let current = value;
+  // Handle double-encoded JSONB strings from inserts that used JSON.stringify
+  while (typeof current === 'string') {
+    try {
+      current = JSON.parse(current);
+    } catch {
+      break;
+    }
   }
-  if (row.additional_adults && typeof row.additional_adults === 'string') {
-    row.additional_adults = JSON.parse(row.additional_adults);
-  }
-  if (row.vehicles && typeof row.vehicles === 'string') {
-    row.vehicles = JSON.parse(row.vehicles);
-  }
-  return row as RentalSubmission;
+  return current;
+}
+
+function parseRentalSubmissionRow(row: Record<string, unknown>): RentalSubmission {
+  return {
+    ...row,
+    drivers: parseJsonField(row.drivers),
+    additional_adults: parseJsonField(row.additional_adults),
+    vehicles: parseJsonField(row.vehicles),
+  } as RentalSubmission;
 }
 
 export async function getRentalSubmissionsByAgreement(agreementId: string): Promise<RentalSubmission[]> {
@@ -1129,26 +1141,14 @@ export async function getRentalSubmissionsByAgreement(agreementId: string): Prom
     WHERE agreement_id = ${agreementId}
     ORDER BY submitted_at DESC
   `;
-  // Parse JSON for each row
-  return result.rows.map(row => ({
-    ...row,
-    drivers: typeof row.drivers === 'string' ? JSON.parse(row.drivers) : row.drivers,
-    additional_adults: typeof row.additional_adults === 'string' ? JSON.parse(row.additional_adults) : row.additional_adults,
-    vehicles: typeof row.vehicles === 'string' ? JSON.parse(row.vehicles) : row.vehicles
-  })) as RentalSubmission[];
+  return result.rows.map((row) => parseRentalSubmissionRow(row));
 }
 
 export async function getAllRentalSubmissions(): Promise<RentalSubmission[]> {
   const result = await sql`
     SELECT * FROM rental_submissions ORDER BY check_in_date DESC, submitted_at DESC
   `;
-  // Parse JSON for each row
-  return result.rows.map(row => ({
-    ...row,
-    drivers: typeof row.drivers === 'string' ? JSON.parse(row.drivers) : row.drivers,
-    additional_adults: typeof row.additional_adults === 'string' ? JSON.parse(row.additional_adults) : row.additional_adults,
-    vehicles: typeof row.vehicles === 'string' ? JSON.parse(row.vehicles) : row.vehicles
-  })) as RentalSubmission[];
+  return result.rows.map((row) => parseRentalSubmissionRow(row));
 }
 
 export async function getRentalSubmissionByViewToken(viewToken: string): Promise<RentalSubmission | null> {
@@ -1156,19 +1156,7 @@ export async function getRentalSubmissionByViewToken(viewToken: string): Promise
     SELECT * FROM rental_submissions WHERE view_token = ${viewToken}
   `;
   if (result.rows.length === 0) return null;
-  
-  const row = result.rows[0];
-  // Parse JSON
-  if (row.drivers && typeof row.drivers === 'string') {
-    row.drivers = JSON.parse(row.drivers);
-  }
-  if (row.additional_adults && typeof row.additional_adults === 'string') {
-    row.additional_adults = JSON.parse(row.additional_adults);
-  }
-  if (row.vehicles && typeof row.vehicles === 'string') {
-    row.vehicles = JSON.parse(row.vehicles);
-  }
-  return row as RentalSubmission;
+  return parseRentalSubmissionRow(result.rows[0]);
 }
 
 export async function deleteRentalSubmission(id: number): Promise<boolean> {
