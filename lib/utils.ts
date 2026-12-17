@@ -27,10 +27,11 @@ export const formatPersonName = (
 export const normalizePersonList = (value: unknown): string[] => {
   let list: unknown = value
   if (typeof list === 'string') {
+    const raw = list
     try {
-      list = JSON.parse(list)
+      list = JSON.parse(raw)
     } catch {
-      return list.trim() ? [list.trim()] : []
+      return raw.trim() ? [raw.trim()] : []
     }
   }
   if (!Array.isArray(list)) return []
